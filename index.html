@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ericgenius Studioz — Creative Animation & Design</title>
+  <link rel="stylesheet" href="css/script.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet"/>
+  <!-- Three.js for 3D -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- GSAP for animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ CURSOR ═══════════════════════════════ -->
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<!-- ═══════════════════════════════ LOADER ═══════════════════════════════ -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">EG</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+    <div class="loader-text">Initializing Studio…</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ NAV ═══════════════════════════════════ -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">
+    <span class="nav-logo-eg">EG</span>
+    <span class="nav-logo-text">Ericgenius Studioz</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openModal('contact-modal')">Let's Create</button>
+  <button class="nav-burger" id="navBurger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ════════════════════════════ MOBILE MENU ═════════════════════════════ -->
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#about" onclick="closeMobileMenu()">About</a></li>
+    <li><a href="#services" onclick="closeMobileMenu()">Services</a></li>
+    <li><a href="#portfolio" onclick="closeMobileMenu()">Portfolio</a></li>
+    <li><a href="#contact" onclick="closeMobileMenu()">Contact</a></li>
+  </ul>
+</div>
+
+<!-- ════════════════════════════ HERO ════════════════════════════════════ -->
+<section id="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge">✦ Creative Studio</div>
+    <h1 class="hero-title">
+      <span class="hero-line" data-text="Ericgenius">Ericgenius</span>
+      <span class="hero-line accent" data-text="Studioz">Studioz</span>
+    </h1>
+    <p class="hero-sub">Animation · Design · Digital Worlds</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})">
+        View Work <span class="btn-arrow">→</span>
+      </button>
+      <button class="btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+        Get In Touch
+      </button>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+  <!-- Floating 3D orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</section>
+
+<!-- ═══════════════════════════ MARQUEE ══════════════════════════════════ -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Animation</span><span class="dot">✦</span>
+    <span>3D Design</span><span class="dot">✦</span>
+    <span>Motion Graphics</span><span class="dot">✦</span>
+    <span>Web Development</span><span class="dot">✦</span>
+    <span>Brand Identity</span><span class="dot">✦</span>
+    <span>Visual Storytelling</span><span class="dot">✦</span>
+    <span>YouTube Shorts</span><span class="dot">✦</span>
+    <span>Creative Direction</span><span class="dot">✦</span>
+    <!-- duplicate for seamless loop -->
+    <span>Animation</span><span class="dot">✦</span>
+    <span>3D Design</span><span class="dot">✦</span>
+    <span>Motion Graphics</span><span class="dot">✦</span>
+    <span>Web Development</span><span class="dot">✦</span>
+    <span>Brand Identity</span><span class="dot">✦</span>
+    <span>Visual Storytelling</span><span class="dot">✦</span>
+    <span>YouTube Shorts</span><span class="dot">✦</span>
+    <span>Creative Direction</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ ABOUT ════════════════════════════════════ -->
+<section id="about">
+  <div class="about-container">
+    <div class="about-visual">
+      <div class="about-card-3d" id="aboutCard3D">
+        <div class="about-avatar-ring"></div>
+        <div class="about-avatar">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="ag" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#c77dff"/>
+                <stop offset="100%" stop-color="#5c00d3"/>
+              </radialGradient>
+            </defs>
+            <circle cx="100" cy="85" r="40" fill="url(#ag)"/>
+            <ellipse cx="100" cy="160" rx="55" ry="35" fill="url(#ag)" opacity=".7"/>
+            <circle cx="100" cy="100" r="95" fill="none" stroke="#9d4edd" stroke-width="1" stroke-dasharray="4 6" opacity=".4"/>
+          </svg>
+        </div>
+        <div class="about-stat">
+          <span class="stat-num" data-count="50">0</span><span>+</span>
+          <p>Projects</p>
+        </div>
+        <div class="about-stat-2">
+          <span class="stat-num" data-count="3">0</span>
+          <p>Years Creative</p>
+        </div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-label">About the Studio</div>
+      <h2>Where Imagination <br/><em>Meets Precision</em></h2>
+      <p>Ericgenius Studioz is a creative powerhouse built on the belief that animation and design should tell stories that move people — literally and emotionally. Every frame, every interaction, every pixel is crafted with intention.</p>
+      <p>From cinematic animation to scroll-stopping YouTube Shorts, the studio blends technical mastery with artistic soul to produce work that stands apart.</p>
+      <div class="about-tags">
+        <span>Animation</span><span>Motion Design</span><span>Web Dev</span><span>Brand ID</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ SERVICES ══════════════════════════════════ -->
+<section id="services">
+  <div class="section-header">
+    <div class="section-label">What We Do</div>
+    <h2>Studio Services</h2>
+  </div>
+  <div class="services-grid">
+
+    <div class="service-card" data-service="animation"
+         onclick="openServiceModal('animation')">
+      <div class="service-icon">
+        <svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="20" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M22 22 L38 30 L22 38 Z" fill="currentColor"/></svg>
+      </div>
+      <h3>Animation</h3>
+      <p>2D/3D animation, character rigs, cinematic sequences and motion storytelling.</p>
+      <div class="service-hover-glow"></div>
+      <span class="service-arrow">↗</span>
+    </div>
+
+    <div class="service-card featured" data-service="motion"
+         onclick="openServiceModal('motion')">
+      <div class="service-badge">Popular</div>
+      <div class="service-icon">
+        <svg viewBox="0 0 60 60"><path d="M10 30 Q30 10 50 30 Q30 50 10 30Z" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="30" cy="30" r="5" fill="currentColor"/></svg>
+      </div>
+      <h3>Motion Graphics</h3>
+      <p>Kinetic titles, brand reveals, social-ready motion content and YouTube Shorts.</p>
+      <div class="service-hover-glow"></div>
+      <span class="service-arrow">↗</span>
+    </div>
+
+    <div class="service-card" data-service="webdev"
+         onclick="openServiceModal('webdev')">
+      <div class="service-icon">
+        <svg viewBox="0 0 60 60"><rect x="8" y="14" width="44" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M20 28 L26 34 L20 40" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M32 40 L44 40" stroke="currentColor" stroke-width="2"/></svg>
+      </div>
+      <h3>Web Development</h3>
+      <p>Immersive, animated websites with cutting-edge 3D interactions and clean code.</p>
+      <div class="service-hover-glow"></div>
+      <span class="service-arrow">↗</span>
+    </div>
+
+    <div class="service-card" data-service="brand"
+         onclick="openServiceModal('brand')">
+      <div class="service-icon">
+        <svg viewBox="0 0 60 60"><polygon points="30,8 38,22 54,24 43,35 45,51 30,43 15,51 17,35 6,24 22,22" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </div>
+      <h3>Brand Identity</h3>
+      <p>Logos, visual systems, color palettes and brand guidelines that make marks.</p>
+      <div class="service-hover-glow"></div>
+      <span class="service-arrow">↗</span>
+    </div>
+
+    <div class="service-card" data-service="shorts"
+         onclick="openServiceModal('shorts')">
+      <div class="service-icon">
+        <svg viewBox="0 0 60 60"><rect x="15" y="8" width="30" height="44" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="30" cy="30" r="8" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M27 27 L33 30 L27 33 Z" fill="currentColor"/></svg>
+      </div>
+      <h3>YouTube Shorts</h3>
+      <p>Scroll-stopping vertical video content engineered for engagement and virality.</p>
+      <div class="service-hover-glow"></div>
+      <span class="service-arrow">↗</span>
+    </div>
+
+    <div class="service-card" data-service="direction"
+         onclick="openServiceModal('direction')">
+      <div class="service-icon">
+        <svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="22" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="30" cy="30" r="4" fill="currentColor"/>
+        <line x1="30" y1="8" x2="30" y2="18" stroke="currentColor" stroke-width="2"/>
+        <line x1="52" y1="30" x2="42" y2="30" stroke="currentColor" stroke-width="2"/></svg>
+      </div>
+      <h3>Creative Direction</h3>
+      <p>Big-picture vision, concept development and art direction for campaigns.</p>
+      <div class="service-hover-glow"></div>
+      <span class="service-arrow">↗</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════ PORTFOLIO ═════════════════════════════════ -->
+<section id="portfolio">
+  <div class="section-header">
+    <div class="section-label">Selected Work</div>
+    <h2>Portfolio</h2>
+  </div>
+
+  <div class="portfolio-filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="animation">Animation</button>
+    <button class="filter-btn" data-filter="web">Web</button>
+    <button class="filter-btn" data-filter="brand">Brand</button>
+    <button class="filter-btn" data-filter="motion">Motion</button>
+  </div>
+
+  <div class="portfolio-grid" id="portfolioGrid">
+
+    <div class="portfolio-item" data-cat="animation" onclick="openPortfolioModal('p1')">
+      <div class="portfolio-thumb" style="background:linear-gradient(135deg,#5c00d3,#c77dff)">
+        <div class="portfolio-thumb-scene" id="pThumb1"></div>
+        <div class="p-overlay">
+          <span class="p-cat">Animation</span>
+          <h4>Cosmic Character Rig</h4>
+          <p>Full character animation with procedural motion</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="portfolio-item large" data-cat="web" onclick="openPortfolioModal('p2')">
+      <div class="portfolio-thumb" style="background:linear-gradient(135deg,#0a0a1a,#1a0035)">
+        <div class="portfolio-thumb-scene" id="pThumb2"></div>
+        <div class="p-overlay">
+          <span class="p-cat">Web Dev</span>
+          <h4>Ericgenius Studioz — Live Site</h4>
+          <p>Deep-space 3D immersive portfolio experience</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="portfolio-item" data-cat="motion" onclick="openPortfolioModal('p3')">
+      <div class="portfolio-thumb" style="background:linear-gradient(135deg,#ff6b35,#9d4edd)">
+        <div class="portfolio-thumb-scene" id="pThumb3"></div>
+        <div class="p-overlay">
+          <span class="p-cat">Motion</span>
+          <h4>Brand Reveal Sequence</h4>
+          <p>Cinematic logo and brand animation</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="portfolio-item" data-cat="brand" onclick="openPortfolioModal('p4')">
+      <div class="portfolio-thumb" style="background:linear-gradient(135deg,#00f5d4,#5c00d3)">
+        <div class="portfolio-thumb-scene" id="pThumb4"></div>
+        <div class="p-overlay">
+          <span class="p-cat">Brand</span>
+          <h4>Nebula Identity System</h4>
+          <p>Full visual identity for tech startup</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="portfolio-item" data-cat="animation" onclick="openPortfolioModal('p5')">
+      <div class="portfolio-thumb" style="background:linear-gradient(135deg,#240046,#ff6b35)">
+        <div class="portfolio-thumb-scene" id="pThumb5"></div>
+        <div class="p-overlay">
+          <span class="p-cat">YouTube Shorts</span>
+          <h4>Viral Animation Short</h4>
+          <p>Vertical format animation optimized for social</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="portfolio-item" data-cat="web" onclick="openPortfolioModal('p6')">
+      <div class="portfolio-thumb" style="background:linear-gradient(135deg,#10002b,#c77dff)">
+        <div class="portfolio-thumb-scene" id="pThumb6"></div>
+        <div class="p-overlay">
+          <span class="p-cat">Web Dev</span>
+          <h4>3D Product Configurator</h4>
+          <p>Real-time WebGL interactive experience</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════ STATS STRIP ══════════════════════════════ -->
+<section class="stats-strip">
+  <div class="stat-block">
+    <div class="stat-num-big" data-count="50">0</div>
+    <div class="stat-label">Projects Delivered</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-block">
+    <div class="stat-num-big" data-count="30">0</div>
+    <div class="stat-label">Happy Clients</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-block">
+    <div class="stat-num-big" data-count="3">0</div>
+    <div class="stat-label">Years Studio</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-block">
+    <div class="stat-num-big" data-count="100">0</div>
+    <div class="stat-label">% Creative Fire 🔥</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ CONTACT ══════════════════════════════════ -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label">Get In Touch</div>
+    <h2>Let's Build <br/><em>Something Legendary</em></h2>
+    <p class="contact-sub">Whether you have a project in mind or just want to say hello — the studio is always open.</p>
+
+    <div class="contact-links">
+      <a class="contact-link" href="https://wa.me/2348029006238?text=Hello!%20I%20came%20across%20Ericgenius%20and%20I'm%20interested%20in%20your%20web%20development,%20app,%20or%20design%20services.%20Can%20we%20discuss%20how%20you%20can%20help%20me%3F" target="_blank" rel="noopener">
+        <div class="contact-link-icon whatsapp-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </div>
+        <div class="contact-link-info">
+          <span class="contact-link-label">WhatsApp</span>
+          <span class="contact-link-desc">Chat instantly</span>
+        </div>
+        <span class="contact-link-arrow">↗</span>
+      </a>
+
+      <a class="contact-link" href="mailto:ericesther735@gmail.com,ericgodwin629@gmail.com?subject=Service%20Inquiry&body=Hello%2C%0A%0AI%20came%20across%20your%20platform%20and%20I%E2%80%99m%20interested%20in%20your%20services.%20Please%20provide%20more%20details.%0A%0AThank%20you." target="_blank">
+        <div class="contact-link-icon email-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="contact-link-info">
+          <span class="contact-link-label">Email</span>
+          <span class="contact-link-desc">ericesther735@gmail.com</span>
+        </div>
+        <span class="contact-link-arrow">↗</span>
+      </a>
+
+      <a class="contact-link" href="https://www.youtube.com/@Ericgenius" target="_blank" rel="noopener">
+        <div class="contact-link-icon youtube-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+        </div>
+        <div class="contact-link-info">
+          <span class="contact-link-label">YouTube</span>
+          <span class="contact-link-desc">@Ericgenius — Subscribe & watch our work</span>
+        </div>
+        <span class="contact-link-arrow">↗</span>
+      </a>
+
+      <a class="contact-link" href="https://wa.me/2347053897591?text=Hello!%20I%20came%20across%20Ericgenius%20and%20I'm%20interested%20in%20your%20web%20development,%20app,%20or%20design%20services.%20Can%20we%20discuss%20how%20you%20can%20help%20me%3F" target="_blank" rel="noopener">
+        <div class="contact-link-icon whatsapp-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </div>
+        <div class="contact-link-info">
+          <span class="contact-link-label">WhatsApp (Alt)</span>
+          <span class="contact-link-desc">+234 705 389 7591 — Second line</span>
+        </div>
+        <span class="contact-link-arrow">↗</span>
+      </a>
+
+      <a class="contact-link" href="https://www.instagram.com/ericgenius123?igsh=MTd3ZXJqYnAwNXZ6dQ==" target="_blank" rel="noopener">
+        <div class="contact-link-icon insta-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </div>
+        <div class="contact-link-info">
+          <span class="contact-link-label">Instagram</span>
+          <span class="contact-link-desc">@ericgenius123 — Follow for daily inspiration</span>
+        </div>
+        <span class="contact-link-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ FOOTER ════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">EG<span>Ericgenius Studioz</span></div>
+    <p class="footer-copy">© 2026 Ericgenius Studioz. Crafted with passion.</p>
+    <div class="footer-links">
+      <a href="#hero">Top</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════ WHATSAPP FLOATING BTN ══════════════════════════ -->
+<a class="whatsapp-fab"
+   href="https://wa.me/2348029006238?text=Hello!%20I%20came%20across%20Ericgenius%20and%20I'm%20interested%20in%20your%20web%20development,%20app,%20or%20design%20services.%20Can%20we%20discuss%20how%20you%20can%20help%20me%3F"
+   target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span class="whatsapp-pulse"></span>
+</a>
+
+<!-- ═══════════════════════════ SERVICE MODALS ════════════════════════════ -->
+<div id="service-modal" class="modal-overlay" onclick="closeModal('service-modal')">
+  <div class="modal-box service-modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal('service-modal')">✕</button>
+    <div id="service-modal-content"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ PORTFOLIO MODAL ═══════════════════════════ -->
+<div id="portfolio-modal" class="modal-overlay" onclick="closeModal('portfolio-modal')">
+  <div class="modal-box portfolio-modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal('portfolio-modal')">✕</button>
+    <div id="portfolio-modal-content"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ CONTACT MODAL ════════════════════════════ -->
+<div id="contact-modal" class="modal-overlay" onclick="closeModal('contact-modal')">
+  <div class="modal-box contact-modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal('contact-modal')">✕</button>
+    <h2>Start a Project</h2>
+    <p>Fill in the details and we'll be in touch within 24 hours.</p>
+    <div class="form-group">
+      <input type="text" placeholder="Your Name" id="cName"/>
+    </div>
+    <div class="form-group">
+      <input type="email" placeholder="Email Address" id="cEmail"/>
+    </div>
+    <div class="form-group">
+      <select id="cService">
+        <option value="">Select a Service</option>
+        <option>Animation</option>
+        <option>Motion Graphics</option>
+        <option>Web Development</option>
+        <option>Brand Identity</option>
+        <option>YouTube Shorts</option>
+        <option>Creative Direction</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <textarea placeholder="Tell us about your project…" rows="4" id="cMsg"></textarea>
+    </div>
+    <button class="btn-primary full-width" onclick="submitContactForm()">Send It ✦</button>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
